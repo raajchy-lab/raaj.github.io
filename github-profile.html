@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raaj Gajraj Chaudhary | GitHub Profile & Portfolio</title>
+    <style>
+        :root {
+            --bg-canvas: #0d1117;
+            --bg-subtle: #161b22;
+            --bg-inset: #010409;
+            --border: #30363d;
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --accent-blue: #2f81f7;
+            --accent-green: #238636;
+            --accent-green-hover: #2ea043;
+            --tag-bg: rgba(56, 139, 253, 0.15);
+            --tag-text: #58a6ff;
+        }
+        [data-theme="light"] {
+            --bg-canvas: #ffffff;
+            --bg-subtle: #f6f8fa;
+            --bg-inset: #eff2f5;
+            --border: #d0d7de;
+            --text-main: #1f2328;
+            --text-muted: #656d76;
+            --accent-blue: #0969da;
+            --accent-green: #1f883d;
+            --accent-green-hover: #1a7f37;
+            --tag-bg: #ddf4ff;
+            --tag-text: #0969da;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            line-height: 1.5;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        /* Top GitHub-style Header */
+        .topbar {
+            background-color: var(--bg-subtle);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .gh-icon {
+            fill: var(--text-main);
+        }
+        .theme-btn {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .theme-btn:hover {
+            border-color: var(--text-muted);
+        }
+        /* Sub-navigation Tabs */
+        .tab-nav {
+            background-color: var(--bg-subtle);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-muted);
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .tab-btn:hover {
+            color: var(--text-main);
+        }
+        .tab-btn.active {
+            color: var(--text-main);
+            border-bottom-color: #f78166;
+            font-weight: 600;
+        }
+        /* Main Container Layout */
+        .container {
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 24px;
+        }
+        @media (max-width: 820px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Left Profile Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .avatar-circle {
+            width: 100%;
+            max-width: 260px;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2f81f7, #8957e5);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+            font-weight: 700;
+            color: #ffffff;
+            user-select: none;
+        }
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+        .profile-handle {
+            font-size: 18px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+        .profile-bio {
+            font-size: 14px;
+            color: var(--text-main);
+        }
+        .status-badge {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .meta-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+        .meta-list li strong {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+        .meta-list a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+        .meta-list a:hover {
+            text-decoration: underline;
+        }
+        /* Dynamic Main Content Area */
+        .dynamic-view {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+        .dynamic-view.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .box {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .box-header {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .readme-md h1 {
+            font-size: 26px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 14px;
+        }
+        .readme-md h3 {
+            font-size: 18px;
+            margin: 18px 0 10px;
+        }
+        .readme-md p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        .readme-md ul {
+            margin-left: 22px;
+            margin-bottom: 14px;
+            font-size: 15px;
+        }
+        .readme-md li {
+            margin-bottom: 6px;
+        }
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0 16px;
+        }
+        .tech-pill {
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        /* Interactive Generator Controls */
+        .control-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .input-field {
+            flex: 1;
+            min-width: 200px;
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .btn-green {
+            background: var(--accent-green);
+            color: #ffffff;
+            border: 1px solid rgba(240, 246, 252, 0.1);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-green:hover {
+            background: var(--accent-green-hover);
+        }
+        .btn-secondary {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .btn-secondary.active {
+            background: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
+        }
+        .code-block {
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            color: var(--text-main);
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 14px;
+        }
+        .repo-card {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            background: var(--bg-subtle);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .repo-title {
+            color: var(--accent-blue);
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .repo-desc {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-green);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <svg class="gh-icon" height="24" viewBox="0 0 16 16" width="24">
+            <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path>
+        </svg>
+        <span id="header-handle">raajchaudhary</span>
+    </div>
+    <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">☀️ Switch to Light Theme</button>
+</header>
+
+<nav class="tab-nav">
+    <button class="tab-btn active" data-page="overview" onclick="switchPage('overview')">📖 Overview (README)</button>
+    <button class="tab-btn" data-page="skills" onclick="switchPage('skills')">🛠️ Skills & Interests</button>
+    <button class="tab-btn" data-page="education" onclick="switchPage('education')">🎓 Education & Certs</button>
+    <button class="tab-btn" data-page="generator" onclick="switchPage('generator')">⚙️ Generate README.md</button>
+</nav>
+
+<div class="container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <div class="avatar-circle">RC</div>
+        <div>
+            <h1 class="profile-name">Raaj Gajraj Chaudhary</h1>
+            <div class="profile-handle" id="sidebar-handle">@raajchaudhary</div>
+        </div>
+        <div class="status-badge">
+            <span>🚀</span>
+            <span>Seeking AI & Data Science Internships</span>
+        </div>
+        <p class="profile-bio">
+            Aspiring AI & Data Science Intern | Second-year BSc Data Science (Hons) student at British International College.
+        </p>
+        <ul class="meta-list">
+            <li>🏫 <strong>British International College</strong></li>
+            <li>📍 <strong>Kathmandu, Nepal</strong></li>
+            <li>✉️ <a href="mailto:raajchy61@gmail.com">raajchy61@gmail.com</a></li>
+        </ul>
+    </aside>
+
+    <!-- Right Dynamic Page Views -->
+    <main>
+        <!-- PAGE 1: OVERVIEW -->
+        <section id="page-overview" class="dynamic-view active">
+            <div class="box readme-md">
+                <div class="box-header">
+                    <span><strong id="repo-path">raajchaudhary</strong> / README.md</span>
+                    <button class="btn-secondary" onclick="switchPage('generator')">Customize & Copy Markdown →</button>
+                </div>
+
+                <h1>Hi there, I'm Raaj Gajraj Chaudhary! 👋</h1>
+                <p id="typing-banner" style="color: var(--accent-blue); font-weight: 600; min-height: 24px;"></p>
+
+                <p>
+                    I am a motivated second-year <strong>BSc Data Science (Hons)</strong> student at <strong>British International College</strong> in Kathmandu, Nepal, with a growing passion for Artificial Intelligence, Generative AI, and Data Science.
+                </p>
+
+                <h3>🚀 About Me</h3>
+                <ul>
+                    <li>🎓 Currently pursuing a <strong>BSc (Hons) in Data Science</strong> (2nd Year) at British International College.</li>
+                    <li>🤖 Exploring <strong>Generative AI</strong>, <strong>Large Language Models (LLMs)</strong>, and modern AI tools.</li>
+                    <li>💻 Practicing foundational <strong>Python programming</strong> using <strong>Google Colab</strong> and <strong>Jupyter Notebook</strong>.</li>
+                    <li>🌱 Eager to gain hands-on industry experience, collaborate in team environments, and contribute to real-world AI & Data Science projects.</li>
+                    <li>📫 Reach me at: <a href="mailto:raajchy61@gmail.com" style="color: var(--accent-blue);">raajchy61@gmail.com</a></li>
+                </ul>
+
+                <h3>🛠️ Technical Toolkit</h3>
+                <div class="badge-row">
+                    <span class="tech-pill">Python (Basic)</span>
+                    <span class="tech-pill">Generative AI Fundamentals</span>
+                    <span class="tech-pill">Large Language Models (LLMs)</span>
+                    <span class="tech-pill">AI Tools</span>
+                    <span class="tech-pill">Google Colab</span>
+                    <span class="tech-pill">Jupyter Notebook</span>
+                </div>
+
+                <h3>🎯 Career Interests</h3>
+                <ul>
+                    <li>Artificial Intelligence & Machine Learning</li>
+                    <li>Generative AI and Large Language Models (LLMs)</li>
+                    <li>Data Science and Data Analysis</li>
+                    <li>Python Programming</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PAGE 2: SKILLS & INTERESTS -->
+        <section id="page-skills" class="dynamic-view">
+            <div class="box">
+                <div class="box-header">
+                    <span>Interactive Skills & Career Focus Explorer</span>
+                </div>
+                <div class="control-bar" id="skill-filters">
+                    <button class="btn-secondary active" onclick="filterItems('all', this)">All Areas</button>
+                    <button class="btn-secondary" onclick="filterItems('Programming', this)">Programming</button>
+                    <button class="btn-secondary" onclick="filterItems('Artificial Intelligence', this)">Artificial Intelligence</button>
+                    <button class="btn-secondary" onclick="filterItems('Environments', this)">Environments</button>
+                    <button class="btn-secondary" onclick="filterItems('Career Interest', this)">Career Interests</button>
+                </div>
+                <div class="card-grid" id="skills-container"></div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: EDUCATION & CERTIFICATIONS -->
+        <section id="page-education" class="dynamic-view">
+            <div class="box">
+                <div class="box-header"><span>Academic Background</span></div>
+                <h2 style="font-size: 18px; margin-bottom: 6px;">BSc Data Science (Hons)</h2>
+                <p style="color: var(--accent-blue); font-weight: 600; font-size: 14px;">British International College • Second Year (Currently Studying)</p>
+                <p style="margin-top: 10px; font-size: 14px; color: var(--text-muted);">
+                    Focused on building foundational expertise in data analysis, Python programming, and applied artificial intelligence concepts.
+                </p>
+            </div>
+
+            <div class="box">
+                <div class="box-header"><span>Certifications & Professional Development</span></div>
+                <h2 style="font-size: 18px; margin-bottom: 6px;">Online Course in Generative AI</h2>
+                <ul style="margin-left: 20px; margin-top: 10px; font-size: 14px;">
+                    <li style="margin-bottom: 6px;">Completed a dedicated online course focused on Generative Artificial Intelligence.</li>
+                    <li>Developed foundational knowledge of Generative AI concepts, workflows, and real-world applications.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PAGE 4: DYNAMIC README.MD GENERATOR -->
+        <section id="page-generator" class="dynamic-view">
+            <div class="box">
+                <div class="box-header">
+                    <span>Live GitHub Profile README.md Generator</span>
+                </div>
+                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 12px;">
+                    Type your exact GitHub username below to dynamically personalize your profile README, live GitHub stats card, and page headers, then copy the Markdown into your <code>&lt;username&gt;/&lt;username&gt;</code> repository:
+                </p>
+                <div class="control-bar">
+                    <input type="text" id="username-input" class="input-field" value="raajchaudhary" placeholder="Enter your GitHub username..." oninput="syncUsername()">
+                    <button class="btn-green" onclick="copyMarkdown()">📋 Copy README.md</button>
+                </div>
+                <div class="code-block" id="markdown-preview"></div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<script>
+    // 1. Dynamic Page Router with URL Hash Support
+    function switchPage(pageId) {
+        document.querySelectorAll('.dynamic-view').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+        const targetView = document.getElementById('page-' + pageId);
+        const targetTab = document.querySelector(`.tab-btn[data-page="${pageId}"]`);
+
+        if (targetView) targetView.classList.add('active');
+        if (targetTab) targetTab.classList.add('active');
+        window.location.hash = pageId;
+    }
+
+    window.addEventListener('hashchange', () => {
+        const hash = window.location.hash.replace('#', '');
+        if (hash) switchPage(hash);
+    });
+
+    // 2. Dynamic Typing Subtitle
+    const headlines = [
+        "Aspiring AI & Data Science Intern",
+        "BSc Data Science (Hons) Student at British International College",
+        "Exploring Generative AI & Large Language Models (LLMs)",
+        "Learning & Experimenting in Python, Google Colab & Jupyter"
+    ];
+    let hIndex = 0, cIndex = 0, deleting = false;
+
+    function animateHeadline() {
+        const banner = document.getElementById('typing-banner');
+        if (!banner) return;
+        const text = headlines[hIndex];
+        banner.textContent = deleting ? text.slice(0, cIndex--) : text.slice(0, cIndex++);
+
+        let delay = deleting ? 35 : 70;
+        if (!deleting && cIndex > text.length) {
+            deleting = true;
+            delay = 1600;
+        } else if (deleting && cIndex < 0) {
+            deleting = false;
+            hIndex = (hIndex + 1) % headlines.length;
+            cIndex = 0;
+            delay = 350;
+        }
+        setTimeout(animateHeadline, delay);
+    }
+
+    // 3. Dynamic Skills & Interests Data + Category Filter
+    const profileItems = [
+        { title: "Python (Basic)", category: "Programming", detail: "Foundational Python programming for data science learning and experimentation." },
+        { title: "Generative AI Fundamentals", category: "Artificial Intelligence", detail: "Core understanding of Generative AI concepts and practical applications." },
+        { title: "Large Language Models (LLMs)", category: "Artificial Intelligence", detail: "Familiarity with LLMs and exploring modern AI tools." },
+        { title: "Google Colab", category: "Environments", detail: "Cloud notebook environment for running Python experiments." },
+        { title: "Jupyter Notebook", category: "Environments", detail: "Interactive development environment for data analysis and coding." },
+        { title: "Data Science & Data Analysis", category: "Career Interest", detail: "Applying analytical methods to solve real-world problems." },
+        { title: "Machine Learning", category: "Career Interest", detail: "Building intelligent, data-driven models through continuous learning." }
+    ];
+
+    function renderItems(category = 'all') {
+        const container = document.getElementById('skills-container');
+        container.innerHTML = '';
+        const list = category === 'all' ? profileItems : profileItems.filter(i => i.category === category);
+
+        list.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'repo-card';
+            card.innerHTML = `
+                <div>
+                    <div class="repo-title">${item.title}</div>
+                    <p class="repo-desc" style="margin-top: 6px;">${item.detail}</p>
+                </div>
+                <div>
+                    <span class="tech-pill" style="font-size: 11px;">${item.category}</span>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function filterItems(category, btn) {
+        document.querySelectorAll('#skill-filters .btn-secondary').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderItems(category);
+    }
+
+    // 4. Live GitHub Profile README.md Generator
+    function syncUsername() {
+        const raw = document.getElementById('username-input').value.trim();
+        const user = raw || 'YOUR-GITHUB-USERNAME';
+
+        document.getElementById('header-handle').textContent = user;
+        document.getElementById('sidebar-handle').textContent = '@' + user;
+        document.getElementById('repo-path').textContent = user;
+
+        const markdown = `# Hi there, I'm Raaj Gajraj Chaudhary! 👋
+
+### Aspiring AI & Data Science Intern | BSc Data Science (Hons) Student
+
+Motivated second-year **BSc Data Science (Hons)** student at **British International College** (Kathmandu, Nepal) with a growing interest in Artificial Intelligence, Generative AI, and Data Science. Eager to gain practical industry experience, develop technical skills, and contribute to real-world projects through an internship opportunity.
+
+---
+
+### 🚀 About Me
+- 🎓 **Education:** BSc Data Science (Hons) — Second Year at British International College
+- 🤖 **Focus Areas:** Artificial Intelligence, Generative AI, Large Language Models (LLMs), Data Science & Machine Learning
+- 💻 **Tools & Environments:** Python (Basic), Google Colab, Jupyter Notebook
+- 📜 **Certification:** Online Course in Generative AI
+- 🌱 **Mindset:** Continuous learner open to new technologies and team collaboration
+- 📫 **Email:** [raajchy61@gmail.com](mailto:raajchy61@gmail.com)
+
+---
+
+### 🛠️ Technical Skills & Tools
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Generative AI](https://img.shields.io/badge/Generative_AI-8E44AD?style=for-the-badge)
+![LLMs](https://img.shields.io/badge/LLMs-2C3E50?style=for-the-badge)
+![Google Colab](https://img.shields.io/badge/Google_Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=Jupyter&logoColor=white)
+
+---
+
+### 📊 GitHub Stats
+![Raaj's GitHub Stats](https://github-readme-stats.vercel.app/api?username=${user}&show_icons=true&theme=github_dark)`;
+
+        document.getElementById('markdown-preview').textContent = markdown;
+    }
+
+    // 5. Theme Toggle & Clipboard Toast
+    function toggleTheme() {
+        const body = document.body;
+        const btn = document.getElementById('theme-toggle');
+        if (body.getAttribute('data-theme') === 'light') {
+            body.removeAttribute('data-theme');
+            btn.textContent = '☀️ Switch to Light Theme';
+        } else {
+            body.setAttribute('data-theme', 'light');
+            btn.textContent = '🌙 Switch to Dark Theme';
+        }
+    }
+
+    function copyMarkdown() {
+        const text = document.getElementById('markdown-preview').textContent;
+        navigator.clipboard.writeText(text);
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', () => {
+        const initialHash = window.location.hash.replace('#', '');
+        if (initialHash) switchPage(initialHash);
+        animateHeadline();
+        renderItems();
+        syncUsername();
+    });
+</script>
+
+</body>
+</html>
